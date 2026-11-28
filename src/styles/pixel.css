@@ -1,0 +1,247 @@
+/* Retro 16-bit JRPG Guild Aesthetic */
+
+.font-pixel {
+  font-family: 'Press Start 2P', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: 0.04em;
+}
+
+.tavern-backdrop {
+  background-color: var(--bg-tavern);
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(244, 180, 27, 0.12), transparent 42%),
+    radial-gradient(circle at 82% 18%, rgba(123, 94, 167, 0.16), transparent 45%),
+    radial-gradient(rgba(250, 243, 224, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 16px 16px;
+}
+
+/* Stepped pixel parchment card */
+.pixel-card {
+  background-color: var(--parchment);
+  border: 3px solid var(--ink);
+  box-shadow:
+    inset 0 0 0 3px var(--parchment-inset),
+    6px 6px 0 0 var(--bg-tavern-deep);
+  position: relative;
+}
+
+.pixel-card-dark {
+  background-color: #262038;
+  border: 3px solid #0f0b17;
+  box-shadow:
+    inset 0 0 0 2px #3b3257,
+    5px 5px 0 0 #0c0913;
+  color: var(--parchment);
+}
+
+.pixel-inset {
+  background-color: var(--parchment-inset);
+  border: 2px solid var(--ink);
+  box-shadow: inset 2px 2px 0 0 rgba(45, 36, 59, 0.14);
+}
+
+/* Tactile pixel buttons */
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 3px solid var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 80ms steps(2), box-shadow 80ms steps(2), filter 120ms ease;
+  box-shadow: 0 4px 0 0 var(--ink);
+}
+
+.pixel-btn:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 var(--ink);
+}
+
+.pixel-btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.pixel-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pixel-btn-gold {
+  background-color: var(--gold);
+  color: var(--ink);
+  box-shadow:
+    inset 0 3px 0 0 var(--gold-light),
+    inset 0 -3px 0 0 var(--gold-shadow),
+    0 4px 0 0 var(--ink);
+}
+
+.pixel-btn-gold:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 0 0 var(--gold-light),
+    0 1px 0 0 var(--ink);
+}
+
+.pixel-btn-parchment {
+  background-color: var(--parchment);
+  color: var(--ink);
+}
+
+.pixel-btn-dark {
+  background-color: #2d2542;
+  color: var(--parchment);
+  border-color: #0e0a16;
+  box-shadow: 0 3px 0 0 #0e0a16;
+}
+
+.pixel-btn-dark:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #0e0a16;
+}
+
+.pixel-tag {
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid var(--ink);
+  background-color: var(--parchment-inset);
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 0 rgba(45, 36, 59, 0.25);
+}
+
+.pixel-input {
+  width: 100%;
+  background-color: #fffdf6;
+  border: 3px solid var(--ink);
+  padding: 10px 14px;
+  font-size: 15px;
+  color: var(--ink);
+  box-shadow: inset 3px 3px 0 0 rgba(45, 36, 59, 0.1);
+  outline: none;
+}
+
+.pixel-input:focus {
+  border-color: var(--gold-shadow);
+  box-shadow:
+    inset 3px 3px 0 0 rgba(244, 180, 27, 0.18),
+    0 0 0 2px var(--gold);
+}
+
+/* RPG stat bar */
+.pixel-bar-track {
+  height: 16px;
+  background-color: #ded1b2;
+  border: 2px solid var(--ink);
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 2px 0 rgba(45, 36, 59, 0.16);
+}
+
+.pixel-bar-fill {
+  height: 100%;
+  transition: width 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+}
+
+.pixel-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Crisp pixel sprites */
+.pixel-svg {
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+}
+
+/* Animations */
+@keyframes sprite-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes sparkle-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes card-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes crystal-spin {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    transform: translateY(-6px) scale(1.05);
+  }
+  50% {
+    transform: translateY(0) scale(0.98);
+  }
+  75% {
+    transform: translateY(-4px) scale(1.04);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-sprite-bob {
+  animation: sprite-bob 1.5s steps(3) infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle-pulse 1.8s steps(3) infinite;
+}
+
+.animate-card-pop {
+  animation: card-pop 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-crystal {
+  animation: crystal-spin 1.1s steps(4) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sprite-bob,
+  .animate-sparkle,
+  .animate-card-pop,
+  .animate-crystal {
+    animation: none !important;
+  }
+  .pixel-bar-fill {
+    transition: none !important;
+  }
+}
