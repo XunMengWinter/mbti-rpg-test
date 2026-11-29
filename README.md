@@ -1,6 +1,7 @@
 # 像素酒馆 · MBTI 冒险者转职测试
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-F4B41B?style=flat-square)](https://xunmengwinter.github.io/mbti-rpg-test/)
+[![Bilibili 教程](https://img.shields.io/badge/Bilibili-视频实战演示-FB7299?style=flat-square)](https://www.bilibili.com/video/BV1KT1LzXEfq/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-7B5EA7?style=flat-square)](./LICENSE)
 [![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=flat-square)](https://vite.dev/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square)](https://react.dev/)
@@ -8,8 +9,11 @@
 
 一款复古 **16-bit 像素 RPG 职业卡风格** 的中文 MBTI 性格测试 Web App，纯前端零后端部署，支持一键导出 3:4 高清小红书 / 朋友圈像素职业卡海报。
 
+> 本项目为 B 站实战教程视频的完整演示案例，使用 **Antigravity + Gemini Neon** 从空目录出发，通过 `/plan` 与 `/grill-me` 需求对齐、自动编码、内置浏览器端到端验测并一键部署上线。
+
 - **在线体验**：https://xunmengwinter.github.io/mbti-rpg-test/
 - **分享结果页示例**：https://xunmengwinter.github.io/mbti-rpg-test/?r=INTJ-26-31-78-72&n=%E5%B0%8F%E5%86%B0
+- **B 站实战视频**：[【Antigravity 零基础入门指南｜功能介绍、浏览器操控、斜杠命令实战演示】](https://www.bilibili.com/video/BV1KT1LzXEfq/)
 
 ---
 
